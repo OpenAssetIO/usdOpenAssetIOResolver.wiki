@@ -97,7 +97,7 @@ At some point during the install, (final file in `/usr/local/USD/share/usd/examp
 ```
 Judging by file layout, the paths are relative to `Root`, and `Root` is relative to the location of `pluginfo.json.`
 
-Something to keep in mind when we're designing the install phase of this project.
+This is something to keep in mind when we're designing the install phase of this project, hopefully we can avoid too much manual setup on the part of the user.
 
 ### Interface Methods
 
