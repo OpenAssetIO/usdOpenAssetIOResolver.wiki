@@ -165,10 +165,10 @@ I get the sense it doesn't, and will bypass even calling through to the resolver
 
 ## Performance
 
-USD does some work to avoid resolving the same reference more than once.
+USD does some planning to avoid resolving the same reference more than once.
 
 From [AR2 docs](https://graphics.pixar.com/usd/dev/api/ar_page_front.html), referring to [ARResolverScopedCache](https://graphics.pixar.com/usd/dev/api/class_ar_resolver_scoped_cache.html)
  
 > Resolving asset paths may be expensive and a [UsdStage](https://graphics.pixar.com/usd/dev/api/class_usd_stage.html) may need to resolve hundreds to thousands of asset paths (or more) depending on the complexity of the scene, many of which may be repeated. A scoped cache helps to minimize that expense. A scoped cache also ensures that resolving a given asset path multiple times returns the same result, which is important for consistency and correctness.
 
-I suspect we can assume most implementations will use this, but needs more research.
+I suspect we can assume most implementations will use this, but needs more research. To implement this, we'll need to perform some scoped caching ourselves in the resolver. AR2 will instruct us of the scope via [BeginCacheScope](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a522ae6b8a14dc87c9116109e619f062b) and [EndCacheScope](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a266aaced9fc6decb4ae2ad884bd46517)
