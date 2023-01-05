@@ -141,6 +141,16 @@ What follows is a table of all of the potential interface methods our plugin wou
 | void [BeginCacheScope](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a522ae6b8a14dc87c9116109e619f062b) ([VtValue](https://graphics.pixar.com/usd/dev/api/class_vt_value.html) *cacheScopeData)|   |
 | void [EndCacheScope](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a266aaced9fc6decb4ae2ad884bd46517) ([VtValue](https://graphics.pixar.com/usd/dev/api/class_vt_value.html) *cacheScopeData)|   |
 
+**Asset Operations**
+| `ArResolver Method`  | `OpenAssetIO Concept`  |
+|---|---|
+| std::string [_GetExtension](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a754a31a6d1ab02063db5c9b9f312c737) (const std::string &assetPath) const|   |
+| [ArAssetInfo](https://graphics.pixar.com/usd/dev/api/class_ar_asset_info.html) [_GetAssetInfo](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#adc0f04bf685974a9d41d1503d3ce8e0d) (const std::string &assetPath, const [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) &resolvedPath) const  | |
+| [ArTimestamp](https://graphics.pixar.com/usd/dev/api/class_ar_timestamp.html) [_GetModificationTimestamp](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a51c771ddc5d3882b3ece763fbb60e507) (const std::string &assetPath, const [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) &resolvedPath) const| |
+| std::shared_ptr< [ArAsset](https://graphics.pixar.com/usd/dev/api/class_ar_asset.html) > [_OpenAsset](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#ac2b5b770ce42d1d20b638eeb231c86eb) (const [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) &resolvedPath) const =0| |
+| bool [_CanWriteAssetToPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#aa9be097a3054cd75a38ff68030bf9c67) (const [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) &resolvedPath, std::string *whyNot) const| |
+| std::shared_ptr< [ArWritableAsset](https://graphics.pixar.com/usd/dev/api/class_ar_writable_asset.html) > [_OpenAssetForWrite](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a8a70fbd567fd56d9567f8ab9796a4d69) (const [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) &resolvedPath, [WriteMode](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a61d23b393fdc35f2f0e30a1ed566c76d) writeMode) const =0| |
+
 **Context Operations**
 | `ArResolver Method`  | `OpenAssetIO Concept`  |
 |---|---|
