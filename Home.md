@@ -138,8 +138,8 @@ What follows is a table of all of the potential interface methods our plugin wou
 **Scoped Resolution Cache**
 | `ArResolver Method`  | `OpenAssetIO Concept`  |
 |---|---|
-| void [_BeginCacheScope](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a522ae6b8a14dc87c9116109e619f062b) ([VtValue](https://graphics.pixar.com/usd/dev/api/class_vt_value.html) *cacheScopeData)|   |
-| void [_EndCacheScope](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a266aaced9fc6decb4ae2ad884bd46517) ([VtValue](https://graphics.pixar.com/usd/dev/api/class_vt_value.html) *cacheScopeData)|   |
+| void [_BeginCacheScope](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a522ae6b8a14dc87c9116109e619f062b) ([VtValue](https://graphics.pixar.com/usd/dev/api/class_vt_value.html) *cacheScopeData)| [Base Implementation Sufficient](https://github.com/PixarAnimationStudios/USD/blob/3abc46452b1271df7650e9948fef9f0ce602e3b2/pxr/usd/ar/resolver.cpp#L914)  |
+| void [_EndCacheScope](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a266aaced9fc6decb4ae2ad884bd46517) ([VtValue](https://graphics.pixar.com/usd/dev/api/class_vt_value.html) *cacheScopeData)| [Base Implementation Sufficient](https://github.com/PixarAnimationStudios/USD/blob/3abc46452b1271df7650e9948fef9f0ce602e3b2/pxr/usd/ar/resolver.cpp#L964)  |
 
 **Asset Operations**
 | `ArResolver Method`  | `OpenAssetIO Concept`  |
