@@ -78,8 +78,14 @@ Contexts
 Debugging
 
 ## When is the resolver invoked?
+The clearest piece of documentation I've come across on this is from the URI resolver section : 
+> When Ar encounters an asset path or resolved path of the form "<scheme>:...", it will check if any [ArResolver](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html) subclasses have been registered for the scheme. If so, it will dispatch the path to that subclass for handling. If not, it will dispatch the path to the primary resolver for handling.
 
-### Performance
+However, this is not very clear. The real question here is, does AR perform a deep resolve when it resolves references to other USD documents, causing a lot of redundant calls into a custom resolver as recursive structures get unfolded.
+
+I get the sense it doesn't, and will bypass even calling through to the resolver redundantly if there's a correctly configured cache. However, this is something we should check up on with our first prototype, with both cached and non-cached formulations.
+
+## Performance
 
 USD does some work to avoid resolving the same reference more than once.
 
