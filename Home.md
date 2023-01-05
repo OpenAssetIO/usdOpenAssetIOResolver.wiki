@@ -70,4 +70,21 @@ references :
 - https://graphics.pixar.com/usd/dev/api/ar_page_front.html
 - https://graphics.pixar.com/usd/dev/api/ar_2resolver_8h.html#ab0913ebfd579684add6b59b44983a633
 
-## Implementing a plugin
+## Implementing a Plugin
+
+Json file + PXR_PLUGINPATH_NAME, search paths for library
+Structure, (Methods and extension)
+Contexts
+Debugging
+
+## When is the resolver invoked?
+
+### Performance
+
+USD does some work to avoid resolving the same reference more than once.
+
+From [AR2 docs](https://graphics.pixar.com/usd/dev/api/ar_page_front.html), referring to [ARResolverScopedCache](https://graphics.pixar.com/usd/dev/api/class_ar_resolver_scoped_cache.html)
+ 
+> Resolving asset paths may be expensive and a [UsdStage](https://graphics.pixar.com/usd/dev/api/class_usd_stage.html) may need to resolve hundreds to thousands of asset paths (or more) depending on the complexity of the scene, many of which may be repeated. A scoped cache helps to minimize that expense. A scoped cache also ensures that resolving a given asset path multiple times returns the same result, which is important for consistency and correctness.
+
+I suspect we can assume most implementations will use this, but needs more research.
