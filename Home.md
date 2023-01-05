@@ -123,14 +123,37 @@ To implement the plugin, one derives from [ArResolver](https://graphics.pixar.co
 
 What follows is a table of all of the potential interface methods our plugin would need to implement. With a work in progress mapping to the relevant OpenAssetIO concept. It's clear that a working plugin does not necessarily need to implement all these methods, but it's not clear how to determine which ones do or don't need implemented at a glance.
 
+**Identifiers**
 | `ArResolver Method`  | `OpenAssetIO Concept`  |
 |---|---|
-|   |   |
-|   |   |
-|   |   |
-|   |   |
-v
+|std::string [CreateIdentifier](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a68e5ae6385d1733b79f734c59682ff61) (const std::string &assetPath, const [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) &anchorAssetPath=[ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html)()) const |   |
+|std::string [CreateIdentifierForNewAsset](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#aabfb26c05d314299ddf596fc1defeb6c) (const std::string &assetPath, const [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) &anchorAssetPath=[ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html)()) const   |   |
 
+**Path Resolution Operations**
+| `ArResolver Method`  | `OpenAssetIO Concept`  |
+|---|---|
+| [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) [Resolve](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a1b824f00c46b2a5001f492698fd8f5c1) (const std::string &assetPath) const|   |
+| [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) [ResolveForNewAsset](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#ae9bdf8eab4d4ebf70a0d2df3727ff9b8) (const std::string &assetPath) const|   |
+
+**Scoped Resolution Cache**
+| `ArResolver Method`  | `OpenAssetIO Concept`  |
+|---|---|
+| void [BeginCacheScope](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a522ae6b8a14dc87c9116109e619f062b) ([VtValue](https://graphics.pixar.com/usd/dev/api/class_vt_value.html) *cacheScopeData)|   |
+| void [EndCacheScope](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a266aaced9fc6decb4ae2ad884bd46517) ([VtValue](https://graphics.pixar.com/usd/dev/api/class_vt_value.html) *cacheScopeData)|   |
+
+**Context Operations**
+| `ArResolver Method`  | `OpenAssetIO Concept`  |
+|---|---|
+| void [BindContext](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a85ae1972e7c5791b3155ec04c213d29d) (const [ArResolverContext](https://graphics.pixar.com/usd/dev/api/class_ar_resolver_context.html) &context, [VtValue](https://graphics.pixar.com/usd/dev/api/class_vt_value.html) *bindingData)|   |
+| void [UnbindContext](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a8aaa1f17eef5b4d8facae03cc70c54de) (const [ArResolverContext](https://graphics.pixar.com/usd/dev/api/class_ar_resolver_context.html) &context, [VtValue](https://graphics.pixar.com/usd/dev/api/class_vt_value.html) *bindingData)|   |
+| [ArResolverContext](https://graphics.pixar.com/usd/dev/api/class_ar_resolver_context.html) [CreateDefaultContext](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a1524962aa020859a589e786b1ad3c28f) () const|   |
+| [ArResolverContext](https://graphics.pixar.com/usd/dev/api/class_ar_resolver_context.html) [CreateDefaultContextForAsset](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a0a174a99676ff983a183d391973c7ebe) (const std::string &assetPath) const|   |
+| [ArResolverContext](https://graphics.pixar.com/usd/dev/api/class_ar_resolver_context.html) [CreateContextFromString](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a5b165aaf701119f4b3bc26cdebd38b93) (const std::string &contextStr) const|   |
+| [ArResolverContext](https://graphics.pixar.com/usd/dev/api/class_ar_resolver_context.html) [CreateContextFromString](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a6f01bf8462bf0ec118187e200df7e362) (const std::string &uriScheme, const std::string &contextStr) const|   |
+| [ArResolverContext](https://graphics.pixar.com/usd/dev/api/class_ar_resolver_context.html) [CreateContextFromStrings](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a37d32052831939332ecbff965ef94caf) (const std::vector< std::pair< std::string, std::string >> &contextStrs) const|   |
+| void [RefreshContext](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a6d9a29a4e375bbdafde5e6e3f836291a) (const [ArResolverContext](https://graphics.pixar.com/usd/dev/api/class_ar_resolver_context.html) &context)|   |
+| [ArResolverContext](https://graphics.pixar.com/usd/dev/api/class_ar_resolver_context.html) [GetCurrentContext](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a9e318a8e5693b4103d88443780c1fb5a) () const|   |
+| bool [IsContextDependentPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#ad616f0a0fc1e5dce08929604f3b95f8f) (const std::string &assetPath) const|   |
 
 ## When is the resolver invoked?
 The clearest piece of documentation I've come across on this is from the URI resolver section : 
