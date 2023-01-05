@@ -132,7 +132,7 @@ What follows is a table of all of the potential interface methods our plugin wou
 **Path Resolution Operations**
 | `ArResolver Method`  | `OpenAssetIO Concept`  |
 |---|---|
-| [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) [_Resolve](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a1b824f00c46b2a5001f492698fd8f5c1) (const std::string &assetPath) const|   |
+| [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) [_Resolve](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a1b824f00c46b2a5001f492698fd8f5c1) (const std::string &assetPath) const| Resolve `LocatableContent`  |
 | [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) [_ResolveForNewAsset](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#ae9bdf8eab4d4ebf70a0d2df3727ff9b8) (const std::string &assetPath) const|   |
 
 **Scoped Resolution Cache**
