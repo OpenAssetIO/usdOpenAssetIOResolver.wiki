@@ -102,9 +102,23 @@ This is something to keep in mind when we're designing the install phase of this
 ### Interface Methods
 
 ### Resolver Contexts
+AR2 has the concept of a [Resolver Context](https://graphics.pixar.com/usd/dev/api/class_ar_resolver_context.html#details), which is very similar to our own context object. In fact, their object is intended to wrap other context objects, so hopefully it's an easy plug-in. 
 
-### Debugging
+The documentation suggests that we may even be able to use our own context objects directly,
 
+> Clients may provide this data via context objects of their own (subject to restrictions below).
+
+although i'm not certain how that would work given the signature of methods like [BindContext(const ArResolverContext& context, VtValue* bindingData)](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a85ae1972e7c5791b3155ec04c213d29d), which seem pretty opinionated about taking an `ArResolverContext` type.
+
+Once a context is bound, it's retrieved in the resolve function via [_GetCurrentContextObject()](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#ab93ccf0957571994e79ade8bf4d5f793)
+
+When using a context, (ie, when one has defined the `implementsContexts` flag as true in `pluginfo.json`), an additional set of [Context methods](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#ArResolver_contextImplementation) should be implemented.
+
+> **Note**
+>
+> The docs imply that not all of these methods necessarily need be implemented
+>
+> > If a subclass indicates that it implements any of these functions, its plugin library will be loaded and these functions will be called the corresponding public [ArResolver](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html) API is called. Otherwise, these functions will not be called.
 
 ## When is the resolver invoked?
 The clearest piece of documentation I've come across on this is from the URI resolver section : 
