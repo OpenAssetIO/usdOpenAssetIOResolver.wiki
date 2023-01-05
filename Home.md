@@ -163,6 +163,26 @@ What follows is a table of all of the potential interface methods our plugin wou
 | [ArResolverContext](https://graphics.pixar.com/usd/dev/api/class_ar_resolver_context.html) [_GetCurrentContext](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a9e318a8e5693b4103d88443780c1fb5a) () const|   |
 | bool [_IsContextDependentPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#ad616f0a0fc1e5dce08929604f3b95f8f) (const std::string &assetPath) const|   |
 
+Note how these are all protected methods. You'll see in the docs they all, (near enough, some are used to support multiple frontends,) have public doppelgangers. This is due to the [Non-virtual interface pattern](http://www.gotw.ca/publications/mill18.htm) that USD follows heavily.
+You can see how in the [example](https://github.com/PixarAnimationStudios/USD/blob/release/extras/usd/examples/usdResolverExample/resolver.h), only these implementation methods have been implemented, with the public frontends being provided by the base.
+
+Speaking of the example, it only implements the following methods, which proves we don't need to implement all of this, the base implementation may be just fine for some of it, (BindContext in particular catches my eye by its absense.)
+```
+- _CreateIdentifier
+- _CreateIdentifierForNewAsset
+- _Resolve
+- _ResolveForNewAsset
+- _CreateDefaultContext
+- _CreateDefaultContextForAsset
+- _CreateContextFromString
+- _IsContextDependentPath
+- _RefreshContext
+- _GetModificationTimestamp
+- _GetAssetInfo
+- _OpenAsset
+- _OpenAssetForWrite
+```
+
 ## When is the resolver invoked?
 The clearest piece of documentation I've come across on this is from the URI resolver section : 
 > When Ar encounters an asset path or resolved path of the form "<scheme>:...", it will check if any [ArResolver](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html) subclasses have been registered for the scheme. If so, it will dispatch the path to that subclass for handling. If not, it will dispatch the path to the primary resolver for handling.
