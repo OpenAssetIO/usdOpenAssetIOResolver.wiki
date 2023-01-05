@@ -72,10 +72,39 @@ references :
 
 ## Implementing a Plugin
 
-Json file + PXR_PLUGINPATH_NAME, search paths for library
-Structure, (Methods and extension)
-Contexts
-Debugging
+> **Note**
+>
+> The best reference here is the [example custom resolver plugin](https://github.com/PixarAnimationStudios/USD/tree/release/extras/usd/examples/usdResolverExample) that USD provides.
+
+### Registration
+To register a USD plugin, each plugin must define a [pluginfo.json](https://github.com/PixarAnimationStudios/USD/blob/release/extras/usd/examples/usdResolverExample/plugInfo.json) file.
+
+The custom resolver can then be activated by setting the `PXR_PLUGINPATH_NAME` env variable to point to this file. This will cause
+all invocations of USD (including provided utilities such as `usdview`) to consider the custom resolver.
+
+Note the path constants, ie, `PLUG_INFO_LIBRARY_PATH`.
+These are set during the USD project build process, see [Private.cmake](https://github.com/PixarAnimationStudios/USD/blob/0c7b9a95f155c221ff7df9270a39a52e3b23af8b/cmake/macros/Private.cmake#L104).
+At some point during the install, (final file in `/usr/local/USD/share/usd/examples/plugin/usdResolverExample/resources`), these paths are substituted to real paths.
+
+```json
+...
+"LibraryPath": "../usdResolverExample.so",
+"Name": "usdResolverExample",
+"ResourcePath": "resources",
+"Root": "..",
+"Type": "library"
+...
+```
+Judging by file layout, the paths are relative to `Root`, and `Root` is relative to the location of `pluginfo.json.`
+
+Something to keep in mind when we're designing the install phase of this project.
+
+### Interface Methods
+
+### Resolver Contexts
+
+### Debugging
+
 
 ## When is the resolver invoked?
 The clearest piece of documentation I've come across on this is from the URI resolver section : 
