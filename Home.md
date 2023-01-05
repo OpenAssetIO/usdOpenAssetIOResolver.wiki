@@ -126,20 +126,20 @@ What follows is a table of all of the potential interface methods our plugin wou
 **Identifiers**
 | `ArResolver Method`  | `OpenAssetIO Concept`  |
 |---|---|
-|std::string [CreateIdentifier](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a68e5ae6385d1733b79f734c59682ff61) (const std::string &assetPath, const [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) &anchorAssetPath=[ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html)()) const |   |
-|std::string [CreateIdentifierForNewAsset](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#aabfb26c05d314299ddf596fc1defeb6c) (const std::string &assetPath, const [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) &anchorAssetPath=[ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html)()) const   |   |
+|std::string [_CreateIdentifier](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a68e5ae6385d1733b79f734c59682ff61) (const std::string &assetPath, const [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) &anchorAssetPath=[ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html)()) const |   |
+|std::string [_CreateIdentifierForNewAsset](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#aabfb26c05d314299ddf596fc1defeb6c) (const std::string &assetPath, const [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) &anchorAssetPath=[ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html)()) const   |   |
 
 **Path Resolution Operations**
 | `ArResolver Method`  | `OpenAssetIO Concept`  |
 |---|---|
-| [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) [Resolve](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a1b824f00c46b2a5001f492698fd8f5c1) (const std::string &assetPath) const|   |
-| [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) [ResolveForNewAsset](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#ae9bdf8eab4d4ebf70a0d2df3727ff9b8) (const std::string &assetPath) const|   |
+| [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) [_Resolve](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a1b824f00c46b2a5001f492698fd8f5c1) (const std::string &assetPath) const|   |
+| [ArResolvedPath](https://graphics.pixar.com/usd/dev/api/class_ar_resolved_path.html) [_ResolveForNewAsset](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#ae9bdf8eab4d4ebf70a0d2df3727ff9b8) (const std::string &assetPath) const|   |
 
 **Scoped Resolution Cache**
 | `ArResolver Method`  | `OpenAssetIO Concept`  |
 |---|---|
-| void [BeginCacheScope](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a522ae6b8a14dc87c9116109e619f062b) ([VtValue](https://graphics.pixar.com/usd/dev/api/class_vt_value.html) *cacheScopeData)|   |
-| void [EndCacheScope](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a266aaced9fc6decb4ae2ad884bd46517) ([VtValue](https://graphics.pixar.com/usd/dev/api/class_vt_value.html) *cacheScopeData)|   |
+| void [_BeginCacheScope](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a522ae6b8a14dc87c9116109e619f062b) ([VtValue](https://graphics.pixar.com/usd/dev/api/class_vt_value.html) *cacheScopeData)|   |
+| void [_EndCacheScope](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html#a266aaced9fc6decb4ae2ad884bd46517) ([VtValue](https://graphics.pixar.com/usd/dev/api/class_vt_value.html) *cacheScopeData)|   |
 
 **Asset Operations**
 | `ArResolver Method`  | `OpenAssetIO Concept`  |
