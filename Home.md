@@ -99,8 +99,6 @@ Judging by file layout, the paths are relative to `Root`, and `Root` is relative
 
 This is something to keep in mind when we're designing the install phase of this project, hopefully we can avoid too much manual setup on the part of the user.
 
-### Interface Methods
-
 ### Resolver Contexts
 AR2 has the concept of a [Resolver Context](https://graphics.pixar.com/usd/dev/api/class_ar_resolver_context.html#details), which is very similar to our own context object. In fact, their object is intended to wrap other context objects, so hopefully it's an easy plug-in. 
 
@@ -119,6 +117,20 @@ When using a context, (ie, when one has defined the `implementsContexts` flag as
 > The docs imply that not all of these methods necessarily need be implemented
 >
 > > If a subclass indicates that it implements any of these functions, its plugin library will be loaded and these functions will be called the corresponding public [ArResolver](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html) API is called. Otherwise, these functions will not be called.
+
+### Interface Methods
+To implement the plugin, one derives from [ArResolver](https://graphics.pixar.com/usd/dev/api/class_ar_resolver.html)
+
+What follows is a table of all of the potential interface methods our plugin would need to implement. With a work in progress mapping to the relevant OpenAssetIO concept. It's clear that a working plugin does not necessarily need to implement all these methods, but it's not clear how to determine which ones do or don't need implemented at a glance.
+
+| `ArResolver Method`  | `OpenAssetIO Concept`  |
+|---|---|
+|   |   |
+|   |   |
+|   |   |
+|   |   |
+v
+
 
 ## When is the resolver invoked?
 The clearest piece of documentation I've come across on this is from the URI resolver section : 
