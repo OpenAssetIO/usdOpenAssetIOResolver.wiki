@@ -12,7 +12,7 @@ ArGetResolver().Resolve("assetIdentifier")
 ```
 
 
-`ArGetResolver()` (on first call), will attempt to create an `ArResolver` subclass that satisfies the identifier.
+`ArGetResolver()` (on first call), will attempt to provide an `ArResolver` subclass that satisfies the identifier.
  - First, via checking for URI scheme registrars
  - Then by using `PreferredPrimaryResolver` if it's been set
  - Then, but using the first custom primary resolver that's registered, sorted by typename
@@ -23,7 +23,7 @@ ArGetResolver().Resolve("assetIdentifier")
 > What's really happening behind the scenes here is that the first call the `ArGetResolver` instantiates all the resolvers that have been 
 registered in the configuration json, including URI and primary resolver.
 >
-> The `ArResolver` object that is returned from `ArGetResolver()` stores these objects via composition, and the `Resolve()` call itself [selects](https://github.com/PixarAnimationStudios/USD/blob/3abc46452b1271df7650e9948fef9f0ce602e3b2/pxr/usd/ar/resolver.cpp#L1224) the appropriate one, as it has a path to pattern match again at that point.
+> The `ArResolver` object that is returned from `ArGetResolver()` stores these objects via composition, and the `Resolve()` call itself [selects](https://github.com/PixarAnimationStudios/USD/blob/3abc46452b1271df7650e9948fef9f0ce602e3b2/pxr/usd/ar/resolver.cpp#L1224) the appropriate one to use, as it has a path to pattern match again at that point.
 
 If any of the custom resolves fail, the resolve immediately falls back to using a default resolver.
 
